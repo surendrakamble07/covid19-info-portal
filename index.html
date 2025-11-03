@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COVID-19 Info Portal - Software Testing &amp; QA Mini Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="nav-icon">🦠</span>
+                <span class="nav-title">COVID-19 Portal</span>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+                <li><a href="#statistics" class="nav-link" data-section="statistics">Statistics</a></li>
+                <li><a href="#prevention" class="nav-link" data-section="prevention">Prevention</a></li>
+                <li><a href="#testing" class="nav-link" data-section="testing">Testing Tools</a></li>
+                <li><a href="#comments" class="nav-link" data-section="comments">Comments</a></li>
+                <li><a href="#contact" class="nav-link" data-section="contact">Contact</a></li>
+                <li><a href="#" class="nav-link" id="authLink">Login</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <div class="container">
+                <h1 class="hero-title">COVID-19 Information Portal</h1>
+                <p class="hero-subtitle">Software Testing &amp; Quality Assurance Mini Project</p>
+                <p class="hero-description">Comprehensive COVID-19 information with advanced testing methodologies</p>
+            </div>
+        </div>
+
+        <div class="container">
+            <!-- Global Statistics -->
+            <div class="stats-grid">
+                <div class="stat-card stat-total">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Total Cases</h3>
+                        <p class="stat-value" id="globalCases">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-deaths">
+                    <div class="stat-icon">💔</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Total Deaths</h3>
+                        <p class="stat-value" id="globalDeaths">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-recovered">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Total Recovered</h3>
+                        <p class="stat-value" id="globalRecovered">0</p>
+                    </div>
+                </div>
+                <div class="stat-card stat-active">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-content">
+                        <h3 class="stat-label">Active Cases</h3>
+                        <p class="stat-value" id="globalActive">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- News Updates -->
+            <div class="section-header">
+                <h2>Latest Updates</h2>
+            </div>
+            <div class="news-grid" id="newsGrid"></div>
+
+            <!-- Prevention Guidelines Preview -->
+            <div class="section-header">
+                <h2>Prevention Guidelines</h2>
+            </div>
+            <div class="guidelines-grid" id="guidelinesGrid"></div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="statistics" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>COVID-19 Statistics Dashboard</h2>
+                <p>Interactive data visualization and country-wise analysis</p>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="globalChart"></canvas>
+            </div>
+
+            <div class="section-header">
+                <h3>Country-wise Statistics</h3>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table" id="countryTable">
+                    <thead>
+                        <tr>
+                            <th>Country</th>
+                            <th>Total Cases</th>
+                            <th>Deaths</th>
+                            <th>Recovered</th>
+                            <th>Active</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="countryChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prevention Section -->
+    <section id="prevention" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Prevention &amp; Safety Guidelines</h2>
+                <p>Essential measures to protect yourself and others</p>
+            </div>
+
+            <div class="prevention-details" id="preventionDetails"></div>
+
+            <div class="section-header">
+                <h3>COVID-19 Symptoms</h3>
+            </div>
+
+            <div class="symptoms-grid">
+                <div class="symptoms-card">
+                    <h4>Common Symptoms</h4>
+                    <ul id="commonSymptoms"></ul>
+                </div>
+                <div class="symptoms-card">
+                    <h4>Serious Symptoms (Seek Medical Attention)</h4>
+                    <ul id="seriousSymptoms"></ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testing Tools Section -->
+    <section id="testing" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Software Testing &amp; QA Tools</h2>
+                <p>Regular Expression Testing and Validation Demonstrations</p>
+            </div>
+
+            <div class="testing-intro">
+                <div class="testing-methodology">
+                    <h3>Testing Methodologies</h3>
+                    <div class="methodology-grid" id="methodologyGrid"></div>
+                </div>
+            </div>
+
+            <div class="section-header">
+                <h3>Regular Expression Testing Tool</h3>
+            </div>
+
+            <div class="regex-tester">
+                <div class="regex-controls">
+                    <label class="form-label">Select Pattern Type:</label>
+                    <select id="regexType" class="form-control">
+                        <option value="email">Email Validation</option>
+                        <option value="phone">Phone Number Validation</option>
+                        <option value="password">Password Strength Validation</option>
+                        <option value="username">Username Validation</option>
+                    </select>
+                </div>
+
+                <div class="regex-info" id="regexInfo"></div>
+
+                <div class="regex-test-area">
+                    <label class="form-label">Test Input:</label>
+                    <input type="text" id="testInput" class="form-control" placeholder="Enter text to test...">
+                    <button class="btn btn-primary" id="testRegex">Test Pattern</button>
+                    <div class="test-result" id="testResult"></div>
+                </div>
+
+                <div class="examples-section">
+                    <div class="examples-col">
+                        <h4>Valid Examples</h4>
+                        <ul id="validExamples"></ul>
+                    </div>
+                    <div class="examples-col">
+                        <h4>Invalid Examples</h4>
+                        <ul id="invalidExamples"></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comments Section -->
+    <section id="comments" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>User Comments &amp; Feedback</h2>
+                <p>Share your thoughts and experiences</p>
+            </div>
+
+            <div class="comment-form-container" id="commentFormContainer">
+                <p class="info-message">Please <a href="#" id="loginLinkComment">login</a> to leave a comment.</p>
+            </div>
+
+            <div class="comments-list" id="commentsList"></div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>Get in touch with our support team</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label class="form-label">Name *</label>
+                            <input type="text" class="form-control" id="contactName" required>
+                            <span class="error-message" id="contactNameError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Email *</label>
+                            <input type="email" class="form-control" id="contactEmail" required>
+                            <span class="error-message" id="contactEmailError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Subject *</label>
+                            <input type="text" class="form-control" id="contactSubject" required>
+                            <span class="error-message" id="contactSubjectError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Message *</label>
+                            <textarea class="form-control" id="contactMessage" rows="5" required></textarea>
+                            <span class="error-message" id="contactMessageError"></span>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full-width">Send Message</button>
+                    </form>
+                    <div id="contactSuccessMessage" class="success-message" style="display: none;"></div>
+                </div>
+                <div class="contact-info">
+                    <h3>Get in Touch</h3>
+                    <p>Have questions about COVID-19 or our testing platform? We're here to help!</p>
+                    <div class="contact-details">
+                        <div class="contact-item">
+                            <span class="contact-icon">📧</span>
+                            <span>info@covidportal.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📱</span>
+                            <span>+1 (555) 123-4567</span>
+                        </div>
+                        <div class="contact-item">
+                            <span class="contact-icon">📍</span>
+                            <span>123 Health Street, Medical City</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="modal-close" id="modalClose">&times;</span>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form">
+                <h2>Login</h2>
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label class="form-label">Username/Email *</label>
+                        <input type="text" class="form-control" id="loginUsername" required>
+                        <span class="error-message" id="loginUsernameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password *</label>
+                        <input type="password" class="form-control" id="loginPassword" required>
+                        <span class="error-message" id="loginPasswordError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Login</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="#" id="showRegister">Register here</a></p>
+            </div>
+
+            <!-- Registration Form -->
+            <div id="registerForm" class="auth-form" style="display: none;">
+                <h2>Register</h2>
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label class="form-label">Username * (6-20 chars, starts with letter)</label>
+                        <input type="text" class="form-control" id="regUsername" required>
+                        <span class="error-message" id="regUsernameError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email *</label>
+                        <input type="email" class="form-control" id="regEmail" required>
+                        <span class="error-message" id="regEmailError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Phone Number *</label>
+                        <input type="tel" class="form-control" id="regPhone" required>
+                        <span class="error-message" id="regPhoneError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password * (8+ chars, upper, lower, digit, special)</label>
+                        <input type="password" class="form-control" id="regPassword" required>
+                        <span class="error-message" id="regPasswordError"></span>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Confirm Password *</label>
+                        <input type="password" class="form-control" id="regConfirmPassword" required>
+                        <span class="error-message" id="regConfirmPasswordError"></span>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full-width">Register</button>
+                </form>
+                <p class="auth-switch">Already have an account? <a href="#" id="showLogin">Login here</a></p>
+            </div>
+
+            <!-- User Profile -->
+            <div id="userProfile" class="auth-form" style="display: none;">
+                <h2>User Profile</h2>
+                <div class="profile-info" id="profileInfo"></div>
+                <button class="btn btn-secondary btn-full-width" id="logoutBtn">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>COVID-19 Portal</h4>
+                    <p>A comprehensive information and testing platform demonstrating software quality assurance.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#statistics">Statistics</a></li>
+                        <li><a href="#prevention">Prevention</a></li>
+                        <li><a href="#testing">Testing Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="https://www.who.int/" target="_blank">WHO</a></li>
+                        <li><a href="https://www.cdc.gov/" target="_blank">CDC</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 COVID-19 Portal - Software Testing &amp; QA Mini Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
